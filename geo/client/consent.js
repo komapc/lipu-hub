@@ -6,6 +6,9 @@
      data-accent  button colour, any CSS colour or var(...) (default #4f46e5)
      data-msg     banner text in the page language, replacing the built-in one
      data-privacy URL of the site's privacy page; adds a "Details" link to the banner
+     data-notice  "off": where no opt-in is needed, load GA without the one-time notice. Use it
+                  only on sites whose pages link the settings (data-lipu-consent-open below),
+                  so visitors there can still opt out. Opt-in regions are asked as always.
 
    The choice is kept per site in localStorage "lipu-consent" ("yes" | "no"), the same
    key the per-site copies used, so earlier choices carry over. window.gtag exists only
@@ -31,6 +34,7 @@
   var ACCENT = (me.dataset.accent || '#4f46e5').replace(/[;{}<>]/g, '');
   var MSG = me.dataset.msg;
   var PRIVACY = me.dataset.privacy;
+  var NOTICE = me.dataset.notice !== 'off';
   var KEY = 'lipu-consent';
   var NOTICE_KEY = 'lipu-consent-notice';
   var GEO_URL = 'https://geo.lipu.dev/';
@@ -163,7 +167,7 @@
       if (now === 'yes' || now === 'no') return;
       if (notRequired) {
         load();
-        if (!get(NOTICE_KEY)) whenBody(function () { show('notice'); });
+        if (NOTICE && !get(NOTICE_KEY)) whenBody(function () { show('notice'); });
       } else {
         whenBody(function () { show('ask'); });
       }
