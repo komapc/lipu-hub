@@ -81,6 +81,13 @@ test.describe('opt-in region (geo says consentRequired: true)', () => {
     expect(calls.ga).toHaveLength(0);
   });
 
+  test('data-notice="off" still asks where opt-in is required', async ({ page }) => {
+    const calls = await setup(page, { geo: { consentRequired: true }, page: { attrs: `data-ga="${GA_ID}" data-notice="off"` } });
+    await page.goto(SITE);
+    await expect(ask(page)).toBeVisible();
+    expect(calls.ga).toHaveLength(0);
+  });
+
   test('the settings link reopens the choice', async ({ page }) => {
     const calls = await setup(page, { geo: { consentRequired: true } });
     await page.goto(SITE);
@@ -123,6 +130,21 @@ test.describe('no opt-in needed (geo says consentRequired: false)', () => {
     await notice(page).getByRole('button', { name: 'Opt out' }).click();
     expect(await gaDisabled(page)).toBe(true);
     expect(await page.evaluate(() => document.cookie)).toBe('keep=1');
+    expect(await stored(page)).toBe('no');
+  });
+
+  test('data-notice="off": GA loads at once without the notice; the settings link still works', async ({ page }) => {
+    const calls = await setup(page, { geo: { consentRequired: false }, page: { attrs: `data-ga="${GA_ID}" data-notice="off"` } });
+    await page.goto(SITE);
+    await expect.poll(() => calls.ga.length).toBe(1);
+    await page.waitForLoadState('load');
+    await expect(notice(page)).toBeHidden();
+    expect(await stored(page)).toBeNull();
+    expect(await stored(page, 'lipu-consent-notice')).toBeNull();
+
+    await page.getByRole('link', { name: 'Analytics settings' }).click();
+    await ask(page).getByRole('button', { name: 'Decline' }).click();
+    expect(await gaDisabled(page)).toBe(true);
     expect(await stored(page)).toBe('no');
   });
 
