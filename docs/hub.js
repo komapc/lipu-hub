@@ -34,7 +34,10 @@
   }
   var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
   var guess = (navigator.language || 'en').split('-')[0].toLowerCase();
-  var cur = ['en', 'io', 'eo', 'tok'].indexOf(saved) >= 0 ? saved : ['io', 'eo', 'tok'].indexOf(guess) >= 0 ? guess : 'en';
+  // Ido is hidden since 2026-12-17: no button, and a saved or browser "io" falls back. Its texts stay in T;
+  // to bring it back, add 'io' to this list and the IO button to index.html.
+  var LANGS = ['en', 'eo', 'tok'];
+  var cur = LANGS.indexOf(saved) >= 0 ? saved : LANGS.indexOf(guess) >= 0 ? guess : 'en';
   apply(cur);
   // card text stays selectable (the link is not draggable, and a click that ends a selection does not follow it);
   // a plain click anywhere on the card opens the project
