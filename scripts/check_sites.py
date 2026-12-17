@@ -23,7 +23,7 @@ import urllib.request
 
 HUB_PAGE = pathlib.Path(__file__).resolve().parent.parent / "docs" / "index.html"
 # Live sites that the hub page does not link to.
-EXTRA_SITES = ["https://guitar-elo.lipu.dev/"]
+EXTRA_SITES = ["https://ideon.lipu.dev/en/", "https://elections-2026.lipu.dev/en/"]
 # Old hosts that must 301 to the new host, keeping the path. Checked with "/" and OLD_HOST_PATH,
 # a path that is not a static file: Pages serves those (robots.txt, sitemap.xml) before the redirect.
 OLD_HOSTS = {
