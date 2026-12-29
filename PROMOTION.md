@@ -14,6 +14,7 @@ Where each project has been shared, and what is planned next. Not part of the si
 | 2026-11-14 | EchoDrift | r/historicallinguistics | _add link_ | 5 upvotes (day 1) |
 | 2026-11-14 | EchoDrift | r/phonetics | — | join request sent, waiting for approval |
 | 2026-11-14 | Hanzi Burst extension | r/chrome_extensions (Self Promotion) | _add link_ | posted with GIF (读 breakdown) |
+| 2026-12-29 | Kotava reader | r/auxlangs | [post](https://www.reddit.com/r/auxlangs/comments/1ywc8bb/i_suspected_the_kotava_wikipedia_might_be/) | posted |
 
 ## Planned
 
